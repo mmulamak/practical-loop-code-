@@ -17,59 +17,60 @@ for (let i = 1; i <= 100; i++) {
   }
 }
 
-// // Feeling loopy 
+// Feeling loopy 
 
 // Parse a CSV string into rows and cells, handling:
 // Commas (,) as cell separators.
 // Newlines (\n) as row separators.
 // Log each row's cells individually.
 
-// function parseCSV(csvString) {
-//   let currentCell = '';
-//   let currentRow = [];
-//   let allRows = [];
+function parseCSV(csvString) {
+  let currentCell = '';
+  let currentRow = [];
+  let allRows = [];
 
-//   for (let i = 0; i < csvString.length; i++) {
-//     const char = csvString[i];
+  for (let i = 0; i < csvString.length; i++) {
+    const char = csvString[i];
 
-//     if (char === ',') {
-//       // End of cell
-//       currentRow.push(currentCell);
-//       currentCell = '';
-//     } else if (char === '\n') {
-//       // End of row
-//       currentRow.push(currentCell);
-//       allRows.push(currentRow);
-//       currentCell = '';
-//       currentRow = [];
-//     } else {
-//       // Add character to current cell
-//       currentCell += char;
-//     }
-//   }
+    if (char === ',') {
+      // End of cell
+      currentRow.push(currentCell);
+      currentCell = '';
+    } else if (char === '\n') {
+      // End of row
+      currentRow.push(currentCell);
+      allRows.push(currentRow);
+      currentCell = '';
+      currentRow = [];
+    } else {
+      // Add character to current cell
+      currentCell += char;
+    }
+  }
 
-//   // Push the last cell and row (if any)
-//   if (currentCell || currentRow.length > 0) {
-//     currentRow.push(currentCell);
-//     allRows.push(currentRow);
-//   }
+  // Push the last cell and row (if any)
+  if (currentCell || currentRow.length > 0) {
+    currentRow.push(currentCell);
+    allRows.push(currentRow);
+  }
 
-//   // Log each row
-//   for (const row of allRows) {
-//     console.log(row.join(', ')); // Or console.log(...row) for individual cells
-//   }
+  // Log each row
+  for (const row of allRows) {
+    console.log(row.join(', ')); // Or console.log(...row) for individual cells
+  }
 
-//   return allRows;
-// }
+  return allRows;
+}
 
-// // Test with the provided CSV string
-// const csvData = `ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor's Assistant,26`;
-// parseCSV(csvData);
-
-
+// Test with the provided CSV string
+const csvData = `ID,Name,Occupation,Age\n42,Bruce,Knight,41\n57,Bob,Fry Cook,19\n63,Blaine,Quiz Master,58\n98,Bill,Doctor's Assistant,26`;
+parseCSV(csvData);
 
 
-// // // /// // // // / / // // / // //
+
+
+// // /// // // // / / // // / // //
+
  // part 2 
 function isPrime(num) {
   if (num <= 1) return false;    // Primes must be > 1
